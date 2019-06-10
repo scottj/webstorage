@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>save to indexedDB</title>
+</head>
+<body>
+getting value from indexedDB … <span id="value"></span>
+<script>
+var open = window.indexedDB.open("MyDatabase", 1);
+
+open.onupgradeneeded = function() {
+    var db = open.result;
+    var store = db.createObjectStore("MyObjectStore", {keyPath: "id"});
+};
+
+open.onsuccess = function() {
+    var db = open.result;
+    var tx = db.transaction("MyObjectStore", "readwrite");
+    var store = tx.objectStore("MyObjectStore");
+
+    var getOne = store.get(1);
+
+    getOne.onsuccess = function() {
+        var d = getOne.result.value;
+        var x = document.getElementById('value')
+        x.innerHTML = 'done<br><br>value: '+d;
+    };
+
+    tx.oncomplete = function() {
+        db.close();
+    };
+}
+</script>
+</body>
+</html>
