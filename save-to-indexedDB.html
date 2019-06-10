@@ -5,7 +5,7 @@
 <title>save to indexedDB</title>
 </head>
 <body>
-saving to indexedDB …
+saving to <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API">indexedDB</a> …
 <script>
 var open = window.indexedDB.open("MyDatabase", 1);
 
@@ -20,7 +20,7 @@ open.onsuccess = function() {
     var store = tx.objectStore("MyObjectStore");
 
     store.put({id: 1, value: "abcdefg"});
-    
+
     tx.oncomplete = function() {
         db.close();
     };
