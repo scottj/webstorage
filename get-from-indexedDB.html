@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>save to indexedDB</title>
+<title>get from indexedDB</title>
 </head>
 <body>
 getting value from indexedDB … <span id="value"></span>
@@ -22,9 +22,7 @@ open.onsuccess = function() {
     var getOne = store.get(1);
 
     getOne.onsuccess = function() {
-        var d = getOne.result.value;
-        var x = document.getElementById('value')
-        x.innerHTML = 'done<br><br>value: '+d;
+        document.getElementById('value').innerHTML = 'done<br><br>value: '+getOne.result.value
     };
 
     tx.oncomplete = function() {
